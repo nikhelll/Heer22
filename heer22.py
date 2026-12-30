@@ -30,7 +30,7 @@ song_path = "Avicii - The Nights (Lyrics).mp3"
 birthday = datetime(2026, 12, 30, 0, 0, 0)
 
 # Song duration in seconds
-song_duration = 231
+song_duration = 173
 
 # Time each photo stays on screen
 slide_duration = 7
@@ -336,15 +336,20 @@ if not st.session_state.started:
 # SLIDESHOW TIMING
 # ---------------------------------------------------------
 
-st_autorefresh(
-    interval=1000,
-    limit=None,
-    key="birthday_slideshow_refresh"
-)
-
 elapsed = (
     datetime.now() - st.session_state.start_time
 ).total_seconds()
+
+# 22 photos x 7 seconds = 154 seconds (2:34).
+# Refresh during the slideshow, then stop refreshing for the final animation.
+slideshow_duration = len(slides) * slide_duration
+
+if elapsed < slideshow_duration:
+    st_autorefresh(
+        interval=1000,
+        limit=None,
+        key="birthday_slideshow_refresh"
+    )
 
 # Calculate the current photo
 current_slide = int(elapsed // slide_duration)
@@ -371,91 +376,208 @@ st.audio(
 # DISPLAY CURRENT PHOTO
 # ---------------------------------------------------------
 
-photo_number, caption = slides[current_slide]
+if elapsed < slideshow_duration:
 
-photo = get_photo(photo_number)
+    photo_number, caption = slides[current_slide]
 
-if photo is not None:
+    photo = get_photo(photo_number)
 
-    encoded_image = image_to_base64(photo)
+    if photo is not None:
+
+        encoded_image = image_to_base64(photo)
+
+        st.markdown(
+            f"""
+            <div class="photo-container">
+                <img src="data:image/jpeg;base64,{encoded_image}">
+                <div class="photo-overlay">
+                    {caption}
+                </div>
+            </div>
+            """,
+            unsafe_allow_html=True
+        )
+
+    # Slideshow progress
+    progress = min(
+        elapsed / slideshow_duration,
+        1.0
+    )
+
+    st.progress(progress)
+
+    st.caption(
+        f"Memory {current_slide + 1} of {len(slides)}"
+    )
+
+
+# ---------------------------------------------------------
+# FINAL BIRTHDAY MESSAGE AND BALLOON ANIMATION
+# ---------------------------------------------------------
+
+# The final screen begins as soon as all 22 photos have appeared.
+# 22 photos x 7 seconds = 154 seconds (2:34).
+# The song lasts 173 seconds, leaving 19 seconds for this message.
+
+if elapsed >= slideshow_duration:
 
     st.markdown(
-        f"""
-        <div class="photo-container">
-            <img src="data:image/jpeg;base64,{encoded_image}">
-            <div class="photo-overlay">
-                {caption}
+        """
+        <style>
+        .birthday-ending {
+            position: relative;
+            min-height: 470px;
+            width: 100%;
+            overflow: hidden;
+            border-radius: 22px;
+            background:
+                radial-gradient(
+                    circle at 15% 15%,
+                    rgba(255, 255, 255, 0.9),
+                    transparent 28%
+                ),
+                radial-gradient(
+                    circle at 85% 80%,
+                    rgba(255, 255, 255, 0.65),
+                    transparent 25%
+                ),
+                linear-gradient(
+                    145deg,
+                    #fff5f7 0%,
+                    #f9dce7 55%,
+                    #f3c8d8 100%
+                );
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 8px 25px rgba(100, 50, 70, 0.15);
+            font-family: 'Playfair Display', serif;
+        }
+
+        .birthday-ending .message {
+            position: relative;
+            z-index: 3;
+            width: 100%;
+            box-sizing: border-box;
+            padding: 30px 24px;
+            text-align: center;
+            color: #75465a;
+            font-size: 18px;
+            line-height: 1.65;
+            opacity: 0;
+            animation: messageFadeIn 2s ease-out 0.5s forwards;
+        }
+
+        .birthday-ending .opening {
+            color: #87465f;
+            font-size: 25px;
+            font-weight: 600;
+            line-height: 1.3;
+            margin-bottom: 20px;
+        }
+
+        .birthday-ending .birthday-wish {
+            color: #87465f;
+            font-size: 28px;
+            font-weight: 700;
+            line-height: 1.35;
+            margin-top: 20px;
+        }
+
+        .birthday-ending .signature {
+            font-size: 19px;
+            font-style: italic;
+            margin-top: 8px;
+        }
+
+        .floating-balloon {
+            position: absolute;
+            z-index: 1;
+            left: 50%;
+            bottom: -130px;
+            font-family: sans-serif;
+            font-size: 88px;
+            line-height: 1;
+            transform: translateX(-50%);
+            animation: balloonFloat 19s ease-in-out forwards;
+            filter: drop-shadow(
+                0 8px 8px rgba(120, 60, 85, 0.16)
+            );
+            pointer-events: none;
+        }
+
+        @keyframes balloonFloat {
+            0% {
+                bottom: -130px;
+                transform: translateX(-50%) rotate(-8deg);
+            }
+            25% {
+                transform: translateX(calc(-50% + 15px)) rotate(7deg);
+            }
+            50% {
+                transform: translateX(calc(-50% - 12px)) rotate(-6deg);
+            }
+            75% {
+                transform: translateX(calc(-50% + 10px)) rotate(5deg);
+            }
+            100% {
+                bottom: 115%;
+                transform: translateX(-50%) rotate(-4deg);
+            }
+        }
+
+        @keyframes messageFadeIn {
+            to {
+                opacity: 1;
+            }
+        }
+
+        @media (max-width: 600px) {
+            .birthday-ending {
+                min-height: 510px;
+            }
+
+            .birthday-ending .message {
+                padding: 24px 16px;
+                font-size: 16px;
+                line-height: 1.55;
+            }
+
+            .birthday-ending .opening {
+                font-size: 22px;
+            }
+
+            .birthday-ending .birthday-wish {
+                font-size: 24px;
+            }
+        }
+        </style>
+
+        <div class="birthday-ending">
+            <div class="floating-balloon" aria-hidden="true">🎈</div>
+
+            <div class="message">
+                <div class="opening">
+                    To the coolest person I've met this year ❤️
+                </div>
+
+                I'm so glad we're friends, and I'm grateful for
+                the time we've spent together this year,
+                both running and dining.
+
+                <br><br>
+
+                I will treasure this friendship for years.
+
+                <div class="birthday-wish">
+                    Happy birthday, twin!!
+                </div>
+
+                <div class="signature">
+                    — Nikhil
+                </div>
             </div>
         </div>
         """,
         unsafe_allow_html=True
     )
-
-
-# ---------------------------------------------------------
-# SLIDESHOW PROGRESS
-# ---------------------------------------------------------
-
-progress = min(
-    elapsed / song_duration,
-    1.0
-)
-
-st.progress(progress)
-
-st.caption(
-    f"Memory {current_slide + 1} of {len(slides)}"
-)
-
-
-# ---------------------------------------------------------
-# FINAL BIRTHDAY MESSAGE
-# ---------------------------------------------------------
-
-if elapsed >= song_duration:
-
-    st.markdown("---")
-
-    st.markdown(
-        """
-        <div class="main-title">
-            And here's to you, Heer! ❤️
-        </div>
-
-        <div class="final-message">
-
-            This year has been nothing short of fully lived.
-
-            <br><br>
-
-            From old friendships to new beginnings,
-            from spontaneous nights out to unforgettable
-            adventures, and all the moments spent with
-            the people closest to you.
-
-            <br><br>
-
-            I am personally very grateful to have made
-            a new friend and to have shared some lovely
-            memories along the way.
-
-            <br><br>
-
-            I hope 22 brings you even more adventures,
-            happiness, laughter and unforgettable moments.
-
-            <br><br>
-
-            <strong>Happy 22nd Birthday, Heer! ❤️</strong>
-
-            <br><br>
-
-            With love,<br>
-            Nikhil
-
-        </div>
-        """,
-        unsafe_allow_html=True
-    )
-
-    st.balloons()
