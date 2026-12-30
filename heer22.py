@@ -361,7 +361,7 @@ elapsed = (
 ).total_seconds()
 
 # Each slide gets an equal portion of the song
-slide_duration = song_duration / len(slides)
+slide_duration = 7
 
 current_slide = int(elapsed // slide_duration)
 
