@@ -261,28 +261,6 @@ if now < birthday:
 
 
 # ---------------------------------------------------------
-# BIRTHDAY INTRODUCTION
-# ---------------------------------------------------------
-
-st.markdown(
-    """
-    <div class="final-message">
-        You've done a lot this year! ❤️<br><br>
-
-        From being with your old friends...<br>
-        to meeting new ones...<br>
-        the fun nights out...<br>
-        and the places you travelled to...<br><br>
-
-        And most importantly,<br>
-        the moments with your family!
-    </div>
-    """,
-    unsafe_allow_html=True
-)
-
-
-# ---------------------------------------------------------
 # CHECK ASSETS
 # ---------------------------------------------------------
 
