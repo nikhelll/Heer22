@@ -1,6 +1,7 @@
 
 import streamlit as st
 from datetime import datetime
+import random
 import os
 import base64
 from PIL import Image
@@ -23,9 +24,9 @@ st.set_page_config(
 # FILE PATHS
 # ---------------------------------------------------------
 
-# Relative paths - these work locally and on Streamlit Cloud
-photo_dir = "Pics"
-song_path = os.path.join("Song", "Avicii - The Nights (Lyrics).mp3")
+# All photos and the song are in the repository root
+photo_dir = "."
+song_path = "Avicii - The Nights (Lyrics).mp3"
 
 # Birthday date
 birthday = datetime(2026, 12, 30, 0, 0, 0)
@@ -168,7 +169,6 @@ st.markdown(
         background-color: #a85f7b;
         color: white;
     }
-
     </style>
     """,
     unsafe_allow_html=True
@@ -180,7 +180,8 @@ st.markdown(
 # ---------------------------------------------------------
 
 def get_photo(photo_number):
-    """Load a photo from the Pics folder."""
+
+    """Load a photo from the repository root."""
 
     photo_path = os.path.join(
         photo_dir,
@@ -194,6 +195,7 @@ def get_photo(photo_number):
 
 
 def image_to_base64(image):
+
     """Convert a PIL image to base64."""
 
     buffer = BytesIO()
@@ -288,18 +290,23 @@ for photo_number in range(1, 21):
 
 
 if missing_photos:
+
     st.error(
         f"These photos could not be found: {missing_photos}. "
-        "Please check the Pics folder."
+        "Please check that the photos are in the repository "
+        "and named 1.jpeg through 20.jpeg."
     )
+
     st.stop()
 
 
 if not os.path.exists(song_path):
+
     st.error(
         "The birthday song could not be found. "
-        "Please check the Song folder and filename."
+        "Please check the MP3 filename in your repository."
     )
+
     st.stop()
 
 
@@ -326,7 +333,10 @@ if not st.session_state.started:
         unsafe_allow_html=True
     )
 
-    if st.button("Start your birthday surprise ❤️", use_container_width=True):
+    if st.button(
+        "Start your birthday surprise ❤️",
+        use_container_width=True
+    ):
 
         st.session_state.started = True
         st.session_state.start_time = datetime.now()
