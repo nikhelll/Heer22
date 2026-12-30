@@ -41,11 +41,12 @@ slide_duration = 7
 # PHOTO SLIDESHOW
 # ---------------------------------------------------------
 
+
 slides = [
-    (1, "STEM Ball with Siddhi and Anvi ❤️"),
+    (1, "From being with your old friends... (STEM Ball with Siddhi and Anvi ❤️)"),
     (2, "From being with your old friends..."),
 
-    (3, "Meeting Daniel and me!"),
+    (3, "...to meeting some new ones. (Meeting Daniel and me!)"),
     (4, "...to meeting some new ones."),
 
     (5, "The fun nights out..."),
@@ -53,9 +54,9 @@ slides = [
     (7, "The fun nights out..."),
     (8, "The fun nights out..."),
 
-    (9, "Chun Cafe, Amsterdam 🇳🇱"),
-    (10, "Iceland – Part 1 🇮🇸"),
-    (11, "Iceland – Part 2 🇮🇸"),
+    (9, "...and the places you travelled to... (Chun Cafe, Amsterdam 🇳🇱)"),
+    (10, "...and the places you travelled to... (Iceland – Part 1 🇮🇸)"),
+    (11, "...and the places you travelled to... (Iceland – Part 2 🇮🇸)"),
 
     (11, "And most importantly, the moments with your family!"),
     (12, "And most importantly, the moments with your family!"),
@@ -63,11 +64,12 @@ slides = [
     (14, "And most importantly, the moments with your family!"),
     (15, "And most importantly, the moments with your family!"),
     (16, "And most importantly, the moments with your family!"),
-    (17, "Graduation day! 🎓"),
+    (17, "And most importantly, the moments with your family! (Graduation day! 🎓)"),
     (18, "And most importantly, the moments with your family!"),
     (19, "And most importantly, the moments with your family!"),
     (20, "And most importantly, the moments with your family!"),
 ]
+
 
 
 # ---------------------------------------------------------
