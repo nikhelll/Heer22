@@ -1,7 +1,6 @@
 
 import streamlit as st
 from datetime import datetime
-import random
 import os
 import base64
 from PIL import Image
@@ -34,16 +33,19 @@ birthday = datetime(2026, 12, 30, 0, 0, 0)
 # Song duration in seconds
 song_duration = 231
 
+# Time each photo stays on screen
+slide_duration = 7
+
 
 # ---------------------------------------------------------
 # PHOTO SLIDESHOW
 # ---------------------------------------------------------
 
 slides = [
-    (1, "From being with your old friends..."),
+    (1, "STEM Ball with Siddhi and Anvi ❤️"),
     (2, "From being with your old friends..."),
 
-    (3, "...to meeting some new ones."),
+    (3, "Meeting Daniel and me!"),
     (4, "...to meeting some new ones."),
 
     (5, "The fun nights out..."),
@@ -51,9 +53,9 @@ slides = [
     (7, "The fun nights out..."),
     (8, "The fun nights out..."),
 
-    (9, "...and the great places you travelled to..."),
-    (10, "...and the great places you travelled to..."),
-    (11, "...and the great places you travelled to..."),
+    (9, "Chun Cafe, Amsterdam 🇳🇱"),
+    (10, "Iceland – Part 1 🇮🇸"),
+    (11, "Iceland – Part 2 🇮🇸"),
 
     (11, "And most importantly, the moments with your family!"),
     (12, "And most importantly, the moments with your family!"),
@@ -61,7 +63,7 @@ slides = [
     (14, "And most importantly, the moments with your family!"),
     (15, "And most importantly, the moments with your family!"),
     (16, "And most importantly, the moments with your family!"),
-    (17, "And most importantly, the moments with your family!"),
+    (17, "Graduation day! 🎓"),
     (18, "And most importantly, the moments with your family!"),
     (19, "And most importantly, the moments with your family!"),
     (20, "And most importantly, the moments with your family!"),
@@ -75,6 +77,7 @@ slides = [
 st.markdown(
     """
     <style>
+
     @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;500;600;700&display=swap');
 
     .stApp {
@@ -169,6 +172,7 @@ st.markdown(
         background-color: #a85f7b;
         color: white;
     }
+
     </style>
     """,
     unsafe_allow_html=True
@@ -263,9 +267,15 @@ if now < birthday:
 st.markdown(
     """
     <div class="final-message">
-        22 looks good on you!<br>
-        Here's a little look back at a year
-        filled with memories. ❤️
+        You've done a lot this year! ❤️<br><br>
+
+        From being with your old friends...<br>
+        to meeting new ones...<br>
+        the fun nights out...<br>
+        and the places you travelled to...<br><br>
+
+        And most importantly,<br>
+        the moments with your family!
     </div>
     """,
     unsafe_allow_html=True
@@ -360,9 +370,7 @@ elapsed = (
     datetime.now() - st.session_state.start_time
 ).total_seconds()
 
-# Each slide gets an equal portion of the song
-slide_duration = 7
-
+# Calculate the current photo
 current_slide = int(elapsed // slide_duration)
 
 # Keep the slide index within the sequence
