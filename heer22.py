@@ -44,30 +44,27 @@ slide_duration = 7
 
 slides = [
     (1, "From being with your old friends... (STEM Ball with Siddhi and Anvi ❤️)"),
-    (2, "From being with your old friends..."),
-
+    (2, "And being out with them."),
     (3, "...to meeting some new ones. (Meeting Daniel and me!)"),
-    (4, "...to meeting some new ones."),
-
+    (4, "...and spending time with them (Joint celebration)"),
     (5, "The fun nights out..."),
-    (6, "The fun nights out..."),
-    (7, "The fun nights out..."),
-    (8, "The fun nights out..."),
-
-    (9, "...and the places you travelled to... (Chun Cafe, Amsterdam 🇳🇱)"),
-    (10, "...and the places you travelled to... (Iceland – Part 1 🇮🇸)"),
-    (11, "...and the places you travelled to... (Iceland – Part 2 🇮🇸)"),
-
-    (11, "And most importantly, the moments with your family!"),
-    (12, "And most importantly, the moments with your family!"),
-    (13, "And most importantly, the moments with your family!"),
-    (14, "And most importantly, the moments with your family!"),
-    (15, "And most importantly, the moments with your family!"),
-    (16, "And most importantly, the moments with your family!"),
-    (17, "And most importantly, the moments with your family! (Graduation day! 🎓)"),
-    (18, "And most importantly, the moments with your family!"),
-    (19, "And most importantly, the moments with your family!"),
-    (20, "And most importantly, the moments with your family!"),
+    (6, "Cool selfie!!!"),
+    (7, "A moment for the dresses..."),
+    ("7A", "Cool post-photo booth moment..."),
+    ("7B", "Another wholesome moment :)"),
+    (8, "Girls' dinner out"),
+    (9, "...the warm places you travelled to (Chun Cafe, Amsterdam 🇳🇱)"),
+    (10, "And the cold too!!! Brrr (Iceland - Part 1 🇮🇸)"),
+    (11, "Aura farming on holiday (Iceland - Part 2 🇮🇸)"),
+    (12, "And most importantly, the moments with your family (Soaking in the sun)"),
+    (13, "Looking pretty in traditional!"),
+    (14, "A moment for the ladies!"),
+    (15, "Cute moment"),
+    (16, "Graduation day love!"),
+    (17, "Graduation part 2 (the smile says it all!)"),
+    (18, "How cute is he!!!"),
+    (19, "A moment for the blessings"),
+    (20, "A final wholesome moment.")
 ]
 
 
