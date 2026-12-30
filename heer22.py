@@ -368,7 +368,8 @@ with open(song_path, "rb") as song_file:
 st.audio(
     song_bytes,
     format="audio/mp3",
-    start_time=int(elapsed)
+    start_time=int(elapsed),
+    autoplay=True
 )
 
 
@@ -412,172 +413,196 @@ if elapsed < slideshow_duration:
 
 
 # ---------------------------------------------------------
-# FINAL BIRTHDAY MESSAGE AND BALLOON ANIMATION
+# FINAL BIRTHDAY MESSAGE AND THREE-BALLOON ANIMATION
 # ---------------------------------------------------------
 
-# The final screen begins as soon as all 22 photos have appeared.
-# 22 photos x 7 seconds = 154 seconds (2:34).
-# The song lasts 173 seconds, leaving 19 seconds for this message.
+# The final screen begins after all 22 photos (154 seconds).
+# The three balloons rise during the remaining 19 seconds of the song.
 
 if elapsed >= slideshow_duration:
 
-    st.markdown(
+    st.html(
         """
         <style>
         .birthday-ending {
             position: relative;
-            min-height: 470px;
             width: 100%;
+            height: 590px;
             overflow: hidden;
             border-radius: 22px;
             background:
-                radial-gradient(
-                    circle at 15% 15%,
-                    rgba(255, 255, 255, 0.9),
-                    transparent 28%
-                ),
-                radial-gradient(
-                    circle at 85% 80%,
-                    rgba(255, 255, 255, 0.65),
-                    transparent 25%
-                ),
-                linear-gradient(
-                    145deg,
-                    #fff5f7 0%,
-                    #f9dce7 55%,
-                    #f3c8d8 100%
-                );
+                radial-gradient(circle at 15% 18%, rgba(255,255,255,.9), transparent 25%),
+                radial-gradient(circle at 85% 78%, rgba(255,255,255,.7), transparent 25%),
+                linear-gradient(145deg, #fff5f7 0%, #f9dce7 55%, #f1c4d5 100%);
+            box-shadow: 0 8px 25px rgba(100, 50, 70, .15);
+            font-family: 'Playfair Display', Georgia, serif;
+        }
+
+        .birthday-balloon {
+            position: absolute;
+            bottom: -470px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            animation: riseUp 19s ease-in-out forwards;
+            will-change: transform;
+        }
+
+        .birthday-balloon .balloon-body {
+            position: relative;
             display: flex;
             align-items: center;
             justify-content: center;
-            box-shadow: 0 8px 25px rgba(100, 50, 70, 0.15);
-            font-family: 'Playfair Display', serif;
-        }
-
-        .birthday-ending .message {
-            position: relative;
-            z-index: 3;
-            width: 100%;
             box-sizing: border-box;
-            padding: 30px 24px;
-            text-align: center;
-            color: #75465a;
-            font-size: 18px;
-            line-height: 1.65;
-            opacity: 0;
-            animation: messageFadeIn 2s ease-out 0.5s forwards;
+            border-radius: 50% 50% 47% 47%;
+            box-shadow: inset -13px -13px 22px rgba(80, 30, 55, .10),
+                        inset 10px 10px 20px rgba(255,255,255,.38),
+                        0 12px 22px rgba(100, 50, 70, .13);
         }
 
-        .birthday-ending .opening {
-            color: #87465f;
-            font-size: 25px;
-            font-weight: 600;
-            line-height: 1.3;
-            margin-bottom: 20px;
-        }
-
-        .birthday-ending .birthday-wish {
-            color: #87465f;
-            font-size: 28px;
-            font-weight: 700;
-            line-height: 1.35;
-            margin-top: 20px;
-        }
-
-        .birthday-ending .signature {
-            font-size: 19px;
-            font-style: italic;
-            margin-top: 8px;
-        }
-
-        .floating-balloon {
+        .birthday-balloon .balloon-body::after {
+            content: '';
             position: absolute;
-            z-index: 1;
+            bottom: -10px;
+            left: calc(50% - 9px);
+            width: 0;
+            height: 0;
+            border-left: 9px solid transparent;
+            border-right: 9px solid transparent;
+            border-top: 15px solid var(--balloon-color);
+        }
+
+        .birthday-balloon .string {
+            width: 1px;
+            height: 75px;
+            background: rgba(105, 67, 84, .55);
+            transform-origin: top;
+        }
+
+        .balloon-left {
+            left: 8%;
+            animation-delay: .5s;
+        }
+        .balloon-left .balloon-body {
+            width: 125px;
+            height: 160px;
+            --balloon-color: #d98aaa;
+            background: radial-gradient(circle at 32% 25%, #f9dce8, #d98aaa 68%);
+        }
+
+        .balloon-right {
+            right: 8%;
+            animation-delay: 1.2s;
+        }
+        .balloon-right .balloon-body {
+            width: 125px;
+            height: 160px;
+            --balloon-color: #a9a3d8;
+            background: radial-gradient(circle at 32% 25%, #e7e3ff, #a9a3d8 68%);
+        }
+
+        .balloon-centre {
             left: 50%;
-            bottom: -130px;
-            font-family: sans-serif;
-            font-size: 88px;
-            line-height: 1;
-            transform: translateX(-50%);
-            animation: balloonFloat 19s ease-in-out forwards;
-            filter: drop-shadow(
-                0 8px 8px rgba(120, 60, 85, 0.16)
-            );
-            pointer-events: none;
+            z-index: 2;
+            animation-name: riseCentre;
+        }
+        .balloon-centre .balloon-body {
+            width: min(340px, 68vw);
+            height: 425px;
+            padding: 42px 32px 34px;
+            --balloon-color: #e7a6bf;
+            background: radial-gradient(ellipse at 32% 22%, #fff0f5 0%, #f4c6d7 48%, #df91b0 100%);
+            text-align: center;
+            color: #704255;
         }
 
-        @keyframes balloonFloat {
-            0% {
-                bottom: -130px;
-                transform: translateX(-50%) rotate(-8deg);
-            }
-            25% {
-                transform: translateX(calc(-50% + 15px)) rotate(7deg);
-            }
-            50% {
-                transform: translateX(calc(-50% - 12px)) rotate(-6deg);
-            }
-            75% {
-                transform: translateX(calc(-50% + 10px)) rotate(5deg);
-            }
-            100% {
-                bottom: 115%;
-                transform: translateX(-50%) rotate(-4deg);
-            }
+        .balloon-message {
+            position: relative;
+            z-index: 1;
+            font-size: 14px;
+            line-height: 1.55;
+            font-weight: 500;
+        }
+        .balloon-message .opening {
+            font-size: 20px;
+            line-height: 1.25;
+            font-weight: 700;
+            color: #783d56;
+            margin-bottom: 17px;
+        }
+        .balloon-message .birthday-wish {
+            margin-top: 17px;
+            font-size: 22px;
+            line-height: 1.25;
+            font-weight: 700;
+            color: #783d56;
+        }
+        .balloon-message .signature {
+            margin-top: 8px;
+            font-size: 16px;
+            font-style: italic;
         }
 
-        @keyframes messageFadeIn {
-            to {
-                opacity: 1;
-            }
+        @keyframes riseUp {
+            0% { transform: translateY(0); }
+            20% { transform: translateY(-115px) translateX(9px); }
+            45% { transform: translateY(-260px) translateX(-8px); }
+            70% { transform: translateY(-430px) translateX(8px); }
+            100% { transform: translateY(-1120px) translateX(-5px); }
+        }
+
+        @keyframes riseCentre {
+            0% { transform: translate(-50%, 0); }
+            20% { transform: translate(calc(-50% + 9px), -115px); }
+            45% { transform: translate(calc(-50% - 8px), -260px); }
+            70% { transform: translate(calc(-50% + 8px), -430px); }
+            100% { transform: translate(calc(-50% - 5px), -1120px); }
         }
 
         @media (max-width: 600px) {
-            .birthday-ending {
-                min-height: 510px;
+            .birthday-ending { height: 570px; }
+            .balloon-left { left: 1%; }
+            .balloon-right { right: 1%; }
+            .balloon-left .balloon-body,
+            .balloon-right .balloon-body {
+                width: 88px;
+                height: 118px;
             }
-
-            .birthday-ending .message {
-                padding: 24px 16px;
-                font-size: 16px;
-                line-height: 1.55;
+            .balloon-centre .balloon-body {
+                width: min(315px, 76vw);
+                height: 405px;
+                padding: 32px 25px;
             }
-
-            .birthday-ending .opening {
-                font-size: 22px;
-            }
-
-            .birthday-ending .birthday-wish {
-                font-size: 24px;
-            }
+            .balloon-message { font-size: 12px; }
+            .balloon-message .opening { font-size: 18px; }
+            .balloon-message .birthday-wish { font-size: 20px; }
         }
         </style>
 
         <div class="birthday-ending">
-            <div class="floating-balloon" aria-hidden="true">🎈</div>
+            <div class="birthday-balloon balloon-left" aria-hidden="true">
+                <div class="balloon-body"></div>
+                <div class="string"></div>
+            </div>
 
-            <div class="message">
-                <div class="opening">
-                    To the coolest person I've met this year ❤️
+            <div class="birthday-balloon balloon-centre">
+                <div class="balloon-body">
+                    <div class="balloon-message">
+                        <div class="opening">To the coolest person I've met this year ❤️</div>
+                        I'm so glad we're friends, and I'm grateful for the time we've spent together this year, both running and dining.
+                        <br><br>
+                        I will treasure this friendship for years.
+                        <div class="birthday-wish">Happy birthday, twin!!</div>
+                        <div class="signature">— Nikhil</div>
+                    </div>
                 </div>
+                <div class="string"></div>
+            </div>
 
-                I'm so glad we're friends, and I'm grateful for
-                the time we've spent together this year,
-                both running and dining.
-
-                <br><br>
-
-                I will treasure this friendship for years.
-
-                <div class="birthday-wish">
-                    Happy birthday, twin!!
-                </div>
-
-                <div class="signature">
-                    — Nikhil
-                </div>
+            <div class="birthday-balloon balloon-right" aria-hidden="true">
+                <div class="balloon-body"></div>
+                <div class="string"></div>
             </div>
         </div>
-        """,
-        unsafe_allow_html=True
+        """
     )
